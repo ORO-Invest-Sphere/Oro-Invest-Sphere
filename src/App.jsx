@@ -742,6 +742,93 @@ const LoginScreen = () => {
   );
 };
 
+const OnboardingScreen = ({ user, onComplete }) => {
+  const [formData, setFormData] = useState({
+    company: "",
+    industry: "Manufacturing",
+    budget: "",
+    origin: "Local"
+  });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onComplete({
+      ...formData,
+      onboardingComplete: true
+    });
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+      <div className="max-w-2xl w-full bg-white rounded-2xl shadow-xl p-8 border border-slate-100">
+        <div className="text-center mb-8">
+          <div className="w-16 h-16 bg-blue-600 rounded-2xl mx-auto flex items-center justify-center mb-4 shadow-lg shadow-blue-600/20">
+            <User className="w-8 h-8 text-white" />
+          </div>
+          <h1 className="text-2xl font-bold text-slate-900">Welcome, {user.name}!</h1>
+          <p className="text-slate-500 mt-2">Let's set up your investor profile to personalize your experience.</p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-2">Company Name</label>
+              <input
+                required
+                value={formData.company}
+                onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                placeholder="e.g. Acme Corp"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-2">Industry Sector</label>
+              <select
+                value={formData.industry}
+                onChange={(e) => setFormData({ ...formData, industry: e.target.value })}
+                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              >
+                <option>Manufacturing</option>
+                <option>Technology</option>
+                <option>Agriculture</option>
+                <option>Tourism</option>
+                <option>Logistics</option>
+                <option>Real Estate</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-2">Investment Budget Range</label>
+              <input
+                required
+                value={formData.budget}
+                onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                placeholder="e.g. ₱50M - ₱100M"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-2">Origin</label>
+              <select
+                value={formData.origin}
+                onChange={(e) => setFormData({ ...formData, origin: e.target.value })}
+                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              >
+                <option>Local</option>
+                <option>National</option>
+                <option>International</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" className="w-full py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-colors shadow-lg shadow-blue-600/20">
+            Complete Profile
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+};
+
 // --- MAIN APP ---
 
 function App() {
