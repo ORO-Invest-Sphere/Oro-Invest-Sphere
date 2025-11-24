@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Mail, Phone } from 'lucide-react';
+import InquiryModal from './InquiryModal';
 import './LandingPage.css';
 
 const LandingPage = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   return (
     <div className="landing-container">
       <header className="landing-header">
@@ -16,9 +19,11 @@ const LandingPage = () => {
           <a href="#about">About CDO</a>
           <a href="#contact">Contact</a>
           <Link to="/login" className="login-link">Login</Link>
-          <Link to="/login" className="inquire-btn">Inquire Now</Link>
+          <button onClick={() => setIsModalOpen(true)} className="inquire-btn">Inquire Now</button>
         </nav>
       </header>
+
+      <InquiryModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
 
       <section id="home" className="hero-section">
         <div className="hero-overlay"></div>
