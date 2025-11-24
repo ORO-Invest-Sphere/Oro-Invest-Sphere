@@ -758,6 +758,12 @@ const OnboardingScreen = ({ user, onComplete }) => {
     });
   };
 
+  const handleSkip = () => {
+    onComplete({
+      onboardingComplete: true
+    });
+  };
+
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
       <div className="max-w-2xl w-full bg-white rounded-2xl shadow-xl p-8 border border-slate-100">
@@ -820,9 +826,18 @@ const OnboardingScreen = ({ user, onComplete }) => {
             </div>
           </div>
 
-          <button type="submit" className="w-full py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-colors shadow-lg shadow-blue-600/20">
-            Complete Profile
-          </button>
+          <div className="flex flex-col gap-3">
+            <button type="submit" className="w-full py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-colors shadow-lg shadow-blue-600/20">
+              Complete Profile
+            </button>
+            <button
+              type="button"
+              onClick={handleSkip}
+              className="w-full py-3 bg-white text-slate-500 rounded-xl font-medium hover:bg-slate-50 transition-colors"
+            >
+              Skip for now
+            </button>
+          </div>
         </form>
       </div>
     </div>
